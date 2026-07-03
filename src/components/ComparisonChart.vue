@@ -27,6 +27,18 @@ const props = defineProps({
     type: Array,
     default: () => [],
   },
+  dataKey: {
+    type: String,
+    default: 'matches',
+  },
+  label: {
+    type: String,
+    default: '可支撑场次数',
+  },
+  formatValue: {
+    type: Function,
+    default: null,
+  },
 })
 
 const chartData = computed(() => {
@@ -36,8 +48,8 @@ const chartData = computed(() => {
     labels: props.data.map((d) => d.name),
     datasets: [
       {
-        label: '可支撑场次数',
-        data: props.data.map((d) => d.matches),
+        label: props.label,
+        data: props.data.map((d) => d[props.dataKey]),
         backgroundColor: props.data.map((d) => d.color + 'CC'),
         borderColor: props.data.map((d) => d.color),
         borderWidth: 2,
@@ -46,6 +58,8 @@ const chartData = computed(() => {
     ],
   }
 })
+
+const defaultFormat = (ctx) => `${ctx.raw.toLocaleString()} 场`
 
 const chartOptions = computed(() => ({
   responsive: true,
@@ -66,7 +80,7 @@ const chartOptions = computed(() => ({
       borderWidth: 1,
       padding: 12,
       callbacks: {
-        label: (ctx) => `${ctx.raw.toLocaleString()} 场`,
+        label: props.formatValue || defaultFormat,
       },
     },
   },
@@ -86,7 +100,9 @@ const chartOptions = computed(() => ({
       ticks: {
         color: '#a0a0b8',
         font: { size: 12 },
-        callback: (val) => val.toLocaleString(),
+        callback: props.formatValue
+          ? undefined
+          : (val) => val.toLocaleString(),
       },
       grid: {
         color: 'rgba(255,255,255,0.05)',

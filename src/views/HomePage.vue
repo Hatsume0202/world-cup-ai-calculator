@@ -17,6 +17,9 @@
             <router-link to="/comparison" class="btn btn-outline btn-lg">
               查看球队对比
             </router-link>
+            <router-link to="/predict" class="btn btn-outline btn-lg">
+              🏆 预测冠军
+            </router-link>
           </div>
         </div>
       </div>

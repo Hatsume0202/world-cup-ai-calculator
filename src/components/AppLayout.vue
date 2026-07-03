@@ -15,6 +15,7 @@
           <router-link to="/" class="nav-link" @click="menuOpen = false">首页</router-link>
           <router-link to="/calculator" class="nav-link" @click="menuOpen = false">AI计算器</router-link>
           <router-link to="/comparison" class="nav-link" @click="menuOpen = false">球队对比</router-link>
+          <router-link to="/predict" class="nav-link" @click="menuOpen = false">预测冠军</router-link>
         </div>
       </div>
     </nav>
